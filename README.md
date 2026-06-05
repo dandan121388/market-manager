@@ -2,6 +2,10 @@
 
 Market Manager 是一个受 Football Manager 启发的多资产基金经理经营模拟游戏。玩家扮演基金经理，在 30 个交易日内根据市场环境、新闻事件和研究员报告调整股票、债券、商品和现金配置，同时管理收益、回撤、投资人信心、基金规模和职业表现。
 
+## Live Demo
+
+[https://market-manager-six.vercel.app](https://market-manager-six.vercel.app)
+
 ## Core Features
 
 - 基金类型选择

@@ -2283,6 +2283,63 @@ export const advanceTradingDay = (state: GameState): GameState => {
   };
 };
 
+const demoAllocations = {
+  balanced: { stock: 42, bond: 32, commodity: 12, cash: 14 },
+  riskOn: { stock: 52, bond: 24, commodity: 12, cash: 12 },
+  riskOff: { stock: 26, bond: 44, commodity: 14, cash: 16 },
+  defensive: { stock: 18, bond: 48, commodity: 10, cash: 24 },
+} satisfies Record<string, Allocation>;
+
+const getDemoAllocation = (state: GameState): Allocation => {
+  if (state.investorConfidence < 45 || state.maxDrawdown > 0.055) {
+    return demoAllocations.defensive;
+  }
+
+  if (state.currentMarketRegime.equityBias === "positive") {
+    return demoAllocations.riskOn;
+  }
+
+  if (state.currentMarketRegime.volatilityLevel === "high") {
+    return demoAllocations.riskOff;
+  }
+
+  return demoAllocations.balanced;
+};
+
+export const createDemoSeasonState = (): GameState => {
+  const demoFundType = getFundTypeById("multi-asset") ?? FUND_TYPES[0];
+  let bestSeason = createInitialGameState(demoFundType);
+
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    let season = createInitialGameState(demoFundType);
+
+    while (!season.isFinished) {
+      season = advanceTradingDay({
+        ...season,
+        allocation: getDemoAllocation(season),
+      });
+    }
+
+    if (!season.isLiquidated) {
+      return {
+        ...season,
+        seasonRecordSaved: false,
+        updatedAt: new Date().toISOString(),
+      };
+    }
+
+    if (season.history.length > bestSeason.history.length) {
+      bestSeason = season;
+    }
+  }
+
+  return {
+    ...bestSeason,
+    seasonRecordSaved: false,
+    updatedAt: new Date().toISOString(),
+  };
+};
+
 export const getRiskRating = (allocation: Allocation) => {
   if (allocation.stock > 70) {
     return "激进型";

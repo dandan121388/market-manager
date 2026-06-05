@@ -181,8 +181,8 @@ export function CareerAnalyticsPanel({ records }: CareerAnalyticsPanelProps) {
             <SeasonMiniCard title="最低收益赛季" record={analytics.worstReturnSeason} tone="negative" />
           </div>
 
-          <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,0.6fr)]">
-            <div className="rounded-lg border border-neutral-800 bg-black/20 p-4">
+          <div className="mt-5 grid min-w-0 gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,0.6fr)]">
+            <div className="min-w-0 rounded-lg border border-neutral-800 bg-black/20 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-medium text-neutral-300">基金类型分析</p>
                 <div className="flex flex-wrap gap-2 text-xs text-neutral-400">
@@ -224,7 +224,7 @@ export function CareerAnalyticsPanel({ records }: CareerAnalyticsPanelProps) {
               </div>
             </div>
 
-            <div className="rounded-lg border border-neutral-800 bg-black/20 p-4">
+            <div className="min-w-0 rounded-lg border border-neutral-800 bg-black/20 p-4">
               <div className="flex items-center gap-2">
                 <Medal className="h-4 w-4 text-yellow-200" />
                 <p className="text-sm font-medium text-neutral-300">评级分布</p>

@@ -30,7 +30,7 @@ const tabs: Array<{
 export function AppTabs({ activeTab, onChange }: AppTabsProps) {
   return (
     <nav className="rounded-lg border border-neutral-800 bg-neutral-900/80 p-2 shadow-terminal">
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

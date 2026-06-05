@@ -14,6 +14,7 @@ import { formatMoney, formatPercent } from "./utils/format";
 import {
   advanceTradingDay,
   clearGameState,
+  createDemoSeasonState,
   createInitialGameState,
   getAllocationTotal,
   getRankingRows,
@@ -88,8 +89,23 @@ function App() {
     setSeasonRecords([]);
   };
 
+  const handleGenerateDemo = () => {
+    const demoSeason = createDemoSeasonState();
+    const record = createSeasonRecord(demoSeason);
+
+    saveSeasonRecord(record);
+    setSeasonRecords(getSeasonRecords());
+    setActiveTab("dashboard");
+    setGame({
+      ...demoSeason,
+      seasonRecordSaved: true,
+      updatedAt: new Date().toISOString(),
+    });
+    window.requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+  };
+
   if (!game) {
-    return <FundTypeSelector onSelect={handleStart} />;
+    return <FundTypeSelector onSelect={handleStart} onGenerateDemo={handleGenerateDemo} />;
   }
 
   const cumulativeReturn = game.portfolioValue / 1_000_000 - 1;
@@ -173,6 +189,12 @@ function App() {
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-teal-300">Trading Season</p>
             <h1 className="mt-2 text-4xl font-semibold text-white sm:text-5xl">Market Manager</h1>
+            <p className="mt-3 max-w-3xl text-sm leading-6 text-neutral-300">
+              Market Manager is a Football Manager-inspired multi-asset fund management simulation game.
+            </p>
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-neutral-500">
+              一个受 Football Manager 启发的多资产基金经理经营模拟游戏。
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="rounded-lg border border-neutral-800 bg-neutral-900/80 px-4 py-3 text-right shadow-terminal">
@@ -248,6 +270,9 @@ function App() {
             <section className="mt-5">{renderActiveTab()}</section>
           </>
         )}
+        <footer className="mt-8 border-t border-neutral-800 pt-5 text-center text-sm text-neutral-500">
+          Market Manager v1.0
+        </footer>
       </div>
     </main>
   );

@@ -169,9 +169,13 @@ export function DashboardTab({ game, rankingRows, onNextDay, onReset, nextDayDis
         </div>
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
-        <CommitteePanel state={game} />
-        <Leaderboard rows={rankingRows} />
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="min-w-0">
+          <CommitteePanel state={game} />
+        </div>
+        <div className="min-w-0">
+          <Leaderboard rows={rankingRows} />
+        </div>
       </div>
     </div>
   );

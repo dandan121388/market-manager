@@ -1,9 +1,17 @@
+const isFiniteNumber = (value: number) => Number.isFinite(value);
+
 export const formatMoney = (value: number) =>
-  new Intl.NumberFormat("zh-CN", {
+  isFiniteNumber(value)
+    ? new Intl.NumberFormat("zh-CN", {
     maximumFractionDigits: 0,
-  }).format(value);
+      }).format(value)
+    : "N/A";
 
 export const formatSignedMoney = (value: number) => {
+  if (!isFiniteNumber(value)) {
+    return "N/A";
+  }
+
   if (value === 0) {
     return "0";
   }
@@ -12,6 +20,10 @@ export const formatSignedMoney = (value: number) => {
 };
 
 export const formatPercent = (value: number, options?: { signed?: boolean; digits?: number }) => {
+  if (!isFiniteNumber(value)) {
+    return "N/A";
+  }
+
   const digits = options?.digits ?? 2;
   const formatted = `${(value * 100).toFixed(digits)}%`;
 
@@ -23,6 +35,10 @@ export const formatPercent = (value: number, options?: { signed?: boolean; digit
 };
 
 export const formatDrawdown = (value: number) => {
+  if (!isFiniteNumber(value)) {
+    return "N/A";
+  }
+
   if (value === 0) {
     return "0.00%";
   }

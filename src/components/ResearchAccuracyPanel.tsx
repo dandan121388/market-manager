@@ -78,7 +78,7 @@ export function ResearchAccuracyPanel({ records }: ResearchAccuracyPanelProps) {
           </div>
 
           <div className="mt-5 overflow-x-auto">
-            <table className="min-w-full border-separate border-spacing-y-2 text-sm">
+            <table className="min-w-[680px] border-separate border-spacing-y-2 text-sm">
               <thead>
                 <tr className="text-left text-xs uppercase tracking-[0.16em] text-neutral-500">
                   <th className="px-3 py-2">Day</th>
